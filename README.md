@@ -10,11 +10,13 @@
 
 ```
 scripts/
+  werss-setup.sh                   # 一键部署/管理 WeRSS（Docker）
   fetch-mianbi-openbmb-latest.sh   # 一键入口：健康检查 → 触发 update → 增量导出
   export-mp-corpus.py              # 导出主脚本（分页 + by_article 补全文 + manifest 去重，纯标准库）
   ingest-weixin-link.py            # 用一篇文章链接解析并订阅新公众号（纯标准库）
   werss_health.py                  # WeRSS 健康 + 微信 session 新鲜度自检（纯标准库）
 docs/
+  部署WeRSS.md                      # 从零部署 WeRSS（前置条件）
   SOP.md                           # 完整 5 阶段操作手册 + 全部踩坑点
   思路与交接.md                     # 设计思路、范式（账号优先）、扫码自动化的边界
 ```
@@ -23,7 +25,8 @@ docs/
 
 ## 前置条件
 
-1. 本机已部署并运行 WeRSS（默认 `http://localhost:8001`，账号 `admin / werss2026`，通常跑在 Docker 里）。
+1. 本机已部署并运行 WeRSS（默认 `http://localhost:8001`，跑在 Docker 里）。
+   还没部署？→ 一键 `./scripts/werss-setup.sh`，步骤见 **[docs/部署WeRSS.md](docs/部署WeRSS.md)**。
 2. 已用手机微信扫码授权过 WeRSS（**session 会过期，约 24–48h，需重新扫码**，详见 `docs/SOP.md`）。
 
 环境变量（有默认值，按需覆盖）：`WERSS_BASE_URL` / `WERSS_USERNAME` / `WERSS_PASSWORD`。
